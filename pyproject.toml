@@ -11,8 +11,8 @@ requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
 dependencies = [
-    # Turn-taking, Phonon and the streaming engine are those of Chopstick v1.
-    "chopstick @ git+https://github.com/GiddyNaya/chopstick",
+    "moonshine-voice>=0.1.6",
+    "ptts>=0.9.0",
     "huggingface_hub",
     "numpy",
     "websockets",  # a live conversation in the model's own voice
@@ -31,3 +31,6 @@ chopstick-large-web = "chopstick_large.web.server:main"
 
 [tool.setuptools]
 packages = ["chopstick_large", "chopstick_large.web"]
+
+[tool.setuptools.package-data]
+"chopstick_large.web" = ["static/*"]

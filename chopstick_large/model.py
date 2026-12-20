@@ -25,18 +25,29 @@ from __future__ import annotations
 
 import json
 import time
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterator
 
 import numpy as np
-from chopstick.asr import Recognizer
-from chopstick.config import INPUT_SAMPLE_RATE
-from chopstick.model import Output
-from chopstick.tts import Speaker, SpeechChunker
 
-from .config import HF_REPO, Config
+from .asr import Recognizer
+from .config import HF_REPO, INPUT_SAMPLE_RATE, Config
 from .llm import AudioReasoner, Tool, audio_part, wav_bytes
 from .server import LlamaServer
+from .tts import Speaker, SpeechChunker
+
+
+@dataclass
+class Output:
+    """The result of `generate()`."""
+
+    audio: np.ndarray  # mono float32 in [-1, 1]
+    sample_rate: int
+    text: str  # what the model said
+    user_text: str  # empty: the question is heard, not transcribed
+    history: list[dict]  # pass back in to continue the conversation
+    timings_ms: dict[str, int] = field(default_factory=dict)
 
 
 class ChopstickLarge:

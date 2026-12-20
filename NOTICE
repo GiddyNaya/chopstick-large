@@ -21,5 +21,5 @@ The model is run by llama.cpp's server (MIT License, https://github.com/ggml-org
 which is installed separately and is not part of this repository.
 
 The code (chopstick_large/, scripts/, examples/ and tests/) is original to the Chopstick
-project and is under the MIT License; see LICENSE. It builds on the Chopstick v1 package,
-https://github.com/GiddyNaya/chopstick.
+project and is under the MIT License; see LICENSE. The turn-taking, the streaming engine and
+the web demo are shared with Chopstick v1, https://github.com/GiddyNaya/chopstick.

@@ -1,10 +1,10 @@
 """A live, full-duplex conversation with Chopstick v1 Large.
 
-The interface, the events and the turn-taking are those of `chopstick.stream.Stream`.
+The interface, the events and the turn-taking are those of `chopstick_large.duplex.Stream`.
 What differs is who listens: the audio of each turn goes to the audio language model as it
 was spoken, and the recognizer's text is used only to tell when the turn is over (and is
 what the "user" and "partial" events carry). The reply is written as text and spoken by
-Phonon, as in Chopstick v1.
+Phonon, sentence by sentence.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import threading
 from typing import Callable
 
 import numpy as np
-from chopstick.stream import Event, Stream
+from .duplex import Event, Stream
 
 from .llm import RATE, AudioReasoner, audio_part, pcm16_wav
 

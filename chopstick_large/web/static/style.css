@@ -1,0 +1,595 @@
+:root {
+  --bg: #f6f5f1;
+  --panel: #ffffff;
+  --ink: #1c1b19;
+  --muted: #6d6a63;
+  --line: #e3e0d8;
+  --accent: #1f6f5c;
+  --accent-ink: #ffffff;
+  --user: #ecebe5;
+  --warn: #a8501b;
+  --level: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151514;
+    --panel: #1e1e1c;
+    --ink: #eeece6;
+    --muted: #9a968d;
+    --line: #2e2d2a;
+    --accent: #4fb89d;
+    --accent-ink: #0d1f1a;
+    --user: #2a2927;
+    --warn: #e2935c;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 680px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.status {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 4px 10px 4px 22px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  position: relative;
+  background: var(--panel);
+}
+
+.status::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.status[data-state="listening"]::before,
+.status[data-state="hearing"]::before {
+  background: var(--accent);
+}
+
+.status[data-state="thinking"]::before,
+.status[data-state="speaking"]::before {
+  background: var(--accent);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.status[data-state="error"]::before {
+  background: var(--warn);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 0 4px;
+}
+
+.mic {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.mic:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.mic[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.mic:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Grows with the microphone level. */
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: calc(var(--level) * 0.7);
+  transform: scale(calc(1 + var(--level) * 0.45));
+  transition: transform 0.08s linear, opacity 0.08s linear;
+  pointer-events: none;
+}
+
+.hint {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.caption {
+  margin: 0;
+  min-height: 1.5em;
+  font-size: 17px;
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 80px;
+}
+
+.turn {
+  max-width: 86%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+.turn.user {
+  align-self: flex-end;
+  background: var(--user);
+}
+
+.turn.model {
+  align-self: flex-start;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.turn .meta {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 1.5em;
+}
+
+.typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: typing 1s ease-in-out infinite;
+}
+
+.typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing i {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+.compose {
+  display: flex;
+  gap: 8px;
+}
+
+.compose input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+
+.compose button {
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.compose button:disabled,
+.link:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.toggle input {
+  accent-color: var(--accent);
+}
+
+.voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.voice a {
+  color: var(--accent);
+}
+
+.voice select {
+  max-width: 190px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+
+.actions {
+  display: inline-flex;
+  gap: 16px;
+}
+
+.link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------------- live screen */
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill {
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.pill:hover {
+  border-color: var(--accent);
+}
+
+.said {
+  display: none;
+}
+
+/* Hands-free: the orb fills the screen, the written conversation is put away. */
+body.live .log,
+body.live .compose,
+body.live .toggle,
+body.live #voices-link {
+  display: none;
+}
+
+body.live main {
+  height: 100vh;
+  height: 100dvh;
+}
+
+body.live .stage {
+  flex: 1;
+  justify-content: center;
+  gap: 18px;
+  padding: 0;
+}
+
+body.live .mic {
+  width: min(52vw, 210px);
+  height: min(52vw, 210px);
+  border: 0;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 55%, var(--panel)), var(--accent));
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 calc(var(--level) * 26px) color-mix(in srgb, var(--accent) 22%, transparent);
+  transition: box-shadow 0.08s linear, filter 0.3s, transform 0.3s;
+}
+
+body.live .mic svg {
+  width: 44px;
+  height: 44px;
+  opacity: 0.9;
+}
+
+/* Microphone off: the orb goes quiet. */
+body.live .mic[aria-pressed="false"] {
+  filter: saturate(0.25) brightness(0.9);
+  box-shadow: none;
+}
+
+body.live[data-state="listening"] .mic {
+  animation: breathe 3.2s ease-in-out infinite;
+}
+
+body.live[data-state="thinking"] .mic {
+  animation: breathe 0.9s ease-in-out infinite;
+}
+
+body.live[data-state="speaking"] .mic {
+  animation: speak 1.1s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes speak {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 35%, transparent), 0 0 0 0 color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 16px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 0 34px color-mix(in srgb, var(--accent) 9%, transparent);
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.live .mic {
+    animation: none !important;
+  }
+}
+
+body.live .hint {
+  font-size: 15px;
+}
+
+body.live .caption,
+body.live .said {
+  display: block;
+  max-width: 34ch;
+  min-height: 3em;
+  margin: 0;
+  text-align: center;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+body.live .caption {
+  color: var(--muted);
+}
+
+body.live .caption:empty,
+body.live .said:empty {
+  display: none;
+}
+
+/* Long replies: keep the last lines in view. */
+body.live .said {
+  max-height: 5.6em;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+body.live footer {
+  justify-content: center;
+}
+
+
+/* ----------------------------------------------------------------------- calls */
+
+.timer,
+.callbar {
+  display: none;
+}
+
+body.live .timer {
+  display: block;
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+body.live .callbar {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.callbtn {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.callbtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.callbtn.start {
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 15px 34px;
+}
+
+.callbtn.end {
+  background: #d1453b;
+  color: #fff;
+}
+
+.callbtn.quiet {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.callbtn.quiet[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Before a call: only "Start call". During one: "Mute" and "End call". */
+body[data-call="on"] #call,
+body:not([data-call="on"]) #mute,
+body:not([data-call="on"]) #hangup {
+  display: none;
+}
+
+/* Muted: the orb goes quiet, as it does before a call. */
+body.live[data-muted="true"] .mic {
+  filter: saturate(0.25) brightness(0.9);
+  box-shadow: none;
+  animation: none;
+}
+
+/* The call controls replace these on the live screen. */
+body.live .actions {
+  display: none;
+}
+
+
+/* How full the language model's context window is. */
+.context {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.context[data-full="true"] {
+  color: var(--warn);
+}
+
+/* ------------------------------------------------------------------ source */
+
+.source {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+}
+
+.source a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.source a:hover,
+.source a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.source a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

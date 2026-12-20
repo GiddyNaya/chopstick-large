@@ -7,7 +7,7 @@ socket and keeps one of its conversation slots for as long as it is open.
 
 Chopstick still decides when the user's turn is over, with its recognizer and turn rules,
 and shows what it heard; the model gets the same microphone audio and does its own
-listening. The interface is that of `chopstick.stream.Stream`.
+listening. The interface is that of `chopstick_large.duplex.Stream`.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from typing import Callable
 
 import numpy as np
 
-from chopstick.stream import Event, Stream
+from .duplex import Event, Stream
 
 RATE_IN = 16_000  # what the audio model listens at
 PRE_ROLL = 0.6  # seconds kept from before the recognizer noticed speech

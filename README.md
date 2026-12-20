@@ -103,6 +103,9 @@ needs llama.cpp's audio support, which its Python binding does not have yet. The
 keeps the conversation in its cache, so each turn only reads the new audio. It is started
 and stopped with the model.
 
+The package stands on its own. Its turn-taking, streaming engine and web demo are the same
+code as in Chopstick v1, copied here so that neither repository depends on the other.
+
 ## Speed
 
 Apple M1 Max. "First audio" is measured from the moment the user stops talking, in the live
@@ -123,6 +126,10 @@ speech of its own at 0.21 times real time. Writing text for Phonon is lighter wo
 that, but it has not been measured on a phone.
 
 ## Tests
+
+```bash
+python tests/test_logic.py    # turn rules and speech chunking, no networks needed
+```
 
 ```bash
 python tests/features.py      # every feature once, with the real networks
