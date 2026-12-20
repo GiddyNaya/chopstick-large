@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.cache/
+
+# Model weights: published on Hugging Face, fetched with scripts/build_model.py
+asr/
+llm/
+tts/
+
+# llama.cpp's server, which runs the audio language model
+bin/
+
+# Local tooling
+.claude/
+.DS_Store

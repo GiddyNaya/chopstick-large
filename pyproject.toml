@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chopstick-large"
+version = "1.0.0"
+description = "Chopstick v1 Large: a real-time, on-device speech-to-speech model with an audio language model listening."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+    # Turn-taking, Phonon and the streaming engine are those of Chopstick v1.
+    "chopstick @ git+https://github.com/GiddyNaya/chopstick",
+    "huggingface_hub",
+    "numpy",
+    "websockets",  # a live conversation in the model's own voice
+]
+
+[project.optional-dependencies]
+web = ["fastapi", "uvicorn[standard]"]
+mic = ["sounddevice"]
+
+[project.urls]
+Repository = "https://github.com/GiddyNaya/chopstick-large"
+Model = "https://huggingface.co/giddynaya/Chopstick-v1-Large"
+
+[project.scripts]
+chopstick-large-web = "chopstick_large.web.server:main"
+
+[tool.setuptools]
+packages = ["chopstick_large", "chopstick_large.web"]

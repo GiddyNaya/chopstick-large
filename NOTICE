@@ -1,0 +1,25 @@
+This repository bundles three third-party models, unmodified, each under its own license.
+
+llm/  LFM3-Audio 2B, Liquid AI, Q4_K_M GGUF conversion by Liquid AI, with its audio
+      encoder and codec (mmproj-LFM3-Audio-2B-Q4_K_M.gguf)
+      LFM Open License v1.0. A copy is in llm/LICENSE.
+      https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF
+      Commercial use is licensed only while you, or the legal entity you act for,
+      have annual revenue under 10 million US dollars (section 5 of the license);
+      above that, a commercial license from Liquid AI is needed.
+
+tts/  Phonon 31m (English), Gradium
+      Apache License 2.0. https://huggingface.co/gradium/phonon-31m-en
+
+tts/voices/  The 42 English voices of the Phonon voice catalog, Gradium
+      Apache License 2.0. https://huggingface.co/gradium/phonon-voices
+
+asr/  Moonshine Tiny (streaming, English), Moonshine AI
+      MIT License. https://github.com/moonshine-ai/moonshine
+
+The model is run by llama.cpp's server (MIT License, https://github.com/ggml-org/llama.cpp),
+which is installed separately and is not part of this repository.
+
+The code (chopstick_large/, scripts/, examples/ and tests/) is original to the Chopstick
+project and is under the MIT License; see LICENSE. It builds on the Chopstick v1 package,
+https://github.com/GiddyNaya/chopstick.

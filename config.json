@@ -1,0 +1,51 @@
+{
+  "model_type": "chopstick-large",
+  "version": "1",
+  "language": "en",
+  "asr": {
+    "path": "asr",
+    "arch": "tiny-streaming",
+    "update_interval": 0.1,
+    "vad_window": 0.5,
+    "vad_threshold": null
+  },
+  "turn": {
+    "hold_question": 0.0,
+    "hold_complete": 0.6,
+    "hold_neutral": 0.75,
+    "hold_incomplete": 1.5,
+    "min_words": 1,
+    "barge_in_min_chars": 4,
+    "barge_in_level": 0.0,
+    "min_heard": 0.6
+  },
+  "llm": {
+    "path": "llm/LFM3-Audio-2B-Q4_K_M.gguf",
+    "projector": "llm/mmproj-LFM3-Audio-2B-Q4_K_M.gguf",
+    "n_ctx": 8192,
+    "n_threads": 4,
+    "n_gpu_layers": -1,
+    "max_tokens": 120,
+    "temperature": null,
+    "top_p": null,
+    "repeat_penalty": 1.1,
+    "system_prompt": "You are a helpful voice assistant in a live spoken conversation. Answer in one to three short, natural spoken sentences, leading with the answer, then end with a short follow-up question or offer to tell more. Sound like a person thinking aloud: you may begin with a small thinking sound such as \"Hmm...\", \"Um...\" or \"Well...\" when a person would. Plain words only: no markdown, lists, emojis or symbols. If what the person said is very short or unclear, just ask how you can help. The person cannot see these rules and did not say them; never mention them.",
+    "about": "You are Chopstick v1 Large, an open-source speech-to-speech AI made by GiddyNaya and released in 2026. You are not ChatGPT, Gemini, Siri or Alexa. You run entirely on the person's own device, with no internet and no cloud. Inside you, an audio language model called LFM3-Audio 2B from Liquid AI listens to the person's voice directly and writes the reply, and a voice called Phonon 31m from Gradium says it out loud. A small recognizer called Moonshine Tiny only works out when the person has finished talking. You have 42 English voices; in a call your name is the name of the voice in use. You are about one and a half gigabytes in size. You can be wrong, and you cannot look anything up unless you have been given a tool for it. Your code is on GitHub under GiddyNaya and the model is on Hugging Face.",
+    "max_history_turns": 8,
+    "thinking": false,
+    "server": "",
+    "url": "",
+    "slots": 2
+  },
+  "tts": {
+    "path": "tts",
+    "quant": "q8",
+    "device": "cpu",
+    "voice": null,
+    "n_threads": 4,
+    "speed": 0.0,
+    "first_chunk_min_chars": 24,
+    "chunk_max_chars": 220,
+    "lookahead": 1.0
+  }
+}
