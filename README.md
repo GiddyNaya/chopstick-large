@@ -37,8 +37,10 @@ pip install "chopstick-large[web] @ git+https://github.com/GiddyNaya/chopstick-l
 chopstick-large-web
 ```
 
-Open http://127.0.0.1:8010 and press "Start call". From a checkout, `python
-scripts/build_model.py` fetches the weights into the folder first. If `llama-server` is
+Open http://127.0.0.1:8010 and press "Start call". The first start downloads the weights
+(1.4 GB) from
+[huggingface.co/giddynaya/Chopstick-v1-Large](https://huggingface.co/giddynaya/Chopstick-v1-Large).
+From a checkout, `python scripts/build_model.py` fetches them into the folder instead. If `llama-server` is
 somewhere else, set `CHOPSTICK_LLAMA_SERVER` to its path.
 
 ## Use from Python
