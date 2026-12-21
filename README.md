@@ -5,6 +5,21 @@ larger sibling of [Chopstick v1](https://github.com/GiddyNaya/chopstick). Where 
 speech into text before a language model reads it, here an audio language model listens to
 your voice directly, and the reply is spoken in the same Phonon voices as v1.
 
+## The Chopstick models
+
+| | Chopstick v1 | Chopstick v1 Large |
+|---|---|---|
+| How it listens | Moonshine Tiny turns speech into text | LFM3-Audio 2B hears the speech directly |
+| What writes the reply | LFM2.5 1.2B | LFM3-Audio 2B |
+| What speaks it | Phonon 31m, 42 English voices | Phonon 31m, 42 English voices |
+| Size | 852 MB | 1.4 GB |
+| Runs on | Python, iOS, Android, and in the browser | Python on a computer |
+| Languages | English | English conversation; recognition, translation and its own voice in 19 languages |
+| Also does | | Tool calling, questions about a recording, reasoning before an answer |
+| First audio after a question, Apple M1 Max | 560–830 ms | about 840 ms |
+| Code | [GiddyNaya/chopstick](https://github.com/GiddyNaya/chopstick) | [GiddyNaya/chopstick-large](https://github.com/GiddyNaya/chopstick-large) |
+| Weights | [giddynaya/Chopstick-v1](https://huggingface.co/giddynaya/Chopstick-v1) | [giddynaya/Chopstick-v1-Large](https://huggingface.co/giddynaya/Chopstick-v1-Large) |
+
 | Stage | Network | Size |
 |---|---|---|
 | Listening and reasoning | Liquid AI LFM3-Audio 2B, Q4_K_M, with its audio encoder and codec | 1272 MB |
